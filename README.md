@@ -1,39 +1,40 @@
-# CronStream
+# Cronstream Protocol
 
-**Autonomous verified token streaming for the programmable economy.**
+  **Uniswap v4 hook for automated yield distribution on RWA and rebasing stablecoin pools.**
 
-Companies deposit a full engagement budget upfront. The stream opens locked — contractors earn $0.00 until an autonomous agent verifies completed work and signs a cryptographic extension voucher on-chain. No verified deliverable. No payment. The budget is always recoverable.
+  When institutional assets like USDY, USDM, or BUIDL enter a Uniswap pool, their native yield distribution mechanism
+  breaks. The PoolManager has no awareness of external rebases — yield accumulates as idle, unassigned float. Cronstream
+  intercepts it and pushes it directly to LP wallets. Atomic settlement. Zero custody. No protocol fee.
 
----
+  ---
 
-### How it works
+  ### How it works
 
-```
-Deposit → Stream locked → Contractor ships → Agent verifies → Window opens → Contractor earns
-                                                     ↓
-                                             No work delivered?
-                                             Stream stays locked.
-                                             Company reclaims in full.
-```
+  LP deposits RWA pair → Hook indexes share weight
+          │
+  Rebase / swap fees → yield surplus accumulates
+          │
+  Keeper monitors threshold → calls distributeYield()
+          │
+  Flash accounting: pull surplus → reimburse keeper gas inline → push yield to all LP wallets
 
----
+  ---
 
-### What we built
+  ### What we're building
 
-| | |
-|---|---|
-| **Smart contract** | Locked-start stream model · EIP-712 vouchers · gap-time protection · 108 tests · 100% line coverage |
-| **Agent node** | Autonomous GitHub · Jira · Bitbucket · Figma verification · x402 pay-per-call API |
-| **Frontend** | Live per-second balances · multi-chain · full stream lifecycle |
-| **Chains** | Arbitrum Sepolia · Robinhood Chain (Orbit L2) |
+  | | |
+  |---|---|
+  | **Hook contract** | Uniswap v4 · BaseHook · afterAddLiquidity · afterSwap · afterDonate · EIP-1153 transient storage |
+  | **Flash accounting** | poolManager.unlock() → unlockCallback() · inline ETH swap for keeper reimbursement |
+  | **Keeper** | TypeScript · viem · threshold monitoring · permissionless trigger |
+  | **Target chains** | Base · Arbitrum One · Unichain |
 
----
+  ---
 
-### Deployed
+  ### Status
 
-`0x5A141097BAF8D88f665217817A1f89e1663f0C16` — Arbitrum Sepolia  
-`0x12B1c71A60CBC3Fdd44D3D974546D2751feC04eD` — Robinhood Testnet
+  In active development — Atrium Academy Uniswap Hook Incubator (UHI) cohort.
 
----
+  ---
 
-[cronstream.xyz](https://cronstream.xyz) · [docs.cronstream.xyz](https://docs.cronstream.xyz) · [@cronstream](https://x.com/cronstream)
+  [docs.cronstream.xyz](https://docs.cronstream.xyz) · [@cronstream](https://x.com/cronstream)
