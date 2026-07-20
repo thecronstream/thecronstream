@@ -1,40 +1,32 @@
-# Cronstream Protocol
 
-  **Uniswap v4 hook for automated yield distribution on RWA and rebasing stablecoin pools.**
+# Cronstream Protocol Lab
 
-  When institutional assets like USDY, USDM, or BUIDL enter a Uniswap pool, their native yield distribution mechanism
-  breaks. The PoolManager has no awareness of external rebases — yield accumulates as idle, unassigned float. Cronstream
-  intercepts it and pushes it directly to LP wallets. Atomic settlement. Zero custody. No protocol fee.
+**Open-source Uniswap v4 hook infrastructure. Built in public.**
 
-  ---
+Cronstream builds and ships v4 hooks that solve real liquidity problems ~
+starting with reward aggregation and growing into a suite of open primitives.
 
-  ### How it works
+### Current Build
 
-  LP deposits RWA pair → Hook indexes share weight
-          │
-  Rebase / swap fees → yield surplus accumulates
-          │
-  Keeper monitors threshold → calls distributeYield()
-          │
-  Flash accounting: pull surplus → reimburse keeper gas inline → push yield to all LP wallets
+**Reward Aggregator Hook**
 
-  ---
+Protocols waste millions on fragmented liquidity mining. LPs claim from ten
+different contracts. Neither side wins.
 
-  ### What we're building
+Cronstream's Reward Aggregator hook lets multiple protocols stream incentives
+directly into a v4 pool. LPs earn from every source automatically ~ no separate
+staking, no manual claims. One pool, aggregated rewards, continuous settlement.
 
-  | | |
-  |---|---|
-  | **Hook contract** | Uniswap v4 · BaseHook · afterAddLiquidity · afterSwap · afterDonate · EIP-1153 transient storage |
-  | **Flash accounting** | poolManager.unlock() → unlockCallback() · inline ETH swap for keeper reimbursement |
-  | **Keeper** | TypeScript · viem · threshold monitoring · permissionless trigger |
-  | **Target chains** | Base · Arbitrum One · Unichain |
+### Stack
 
-  ---
+| | |
+|---|---|
+| **Hook** | Uniswap v4 · BaseHook · afterAddLiquidity · afterRemoveLiquidity · afterSwap |
+| **Reward streaming** | per-second accrual · proportional LP shares · multi-token support |
+| **Target chains** | Base · Arbitrum One · Unichain |
 
-  ### Status
+### Status
 
-  In active development — Atrium Academy Uniswap Hook Incubator (UHI) cohort.
+Active development — Atrium Academy Uniswap Hook Incubator (UHI) cohort, 2026.
 
-  ---
-
-  [docs.cronstream.xyz](https://docs.cronstream.xyz) · [@cronstream](https://x.com/cronstream)
+[docs.cronstream.xyz](https://docs.cronstream.xyz) · [@cronstream](https://x.com/cronstream)
